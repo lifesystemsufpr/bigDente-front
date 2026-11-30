@@ -54,7 +54,7 @@ export function DebouncedFilterInput({
       value={localValue}
       onChange={(e) => setLocalValue(e.target.value)}
       placeholder={placeholder}
-      className="w-full rounded-md border border-border bg-background px-2 py-1 text-xs text-foreground focus:border-primary focus:outline-none"
+      className="w-full rounded-md border border-border bg-background px-3 py-1.5 text-sm leading-5 text-foreground placeholder:text-muted-foreground focus:border-primary focus:outline-none"
     />
   );
 }

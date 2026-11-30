@@ -75,7 +75,7 @@ export function TableHeader({
               key={columnKey}
               style={{ width: column.width }}
               className={cn(
-                "px-4 py-3 text-left text-xs font-semibold uppercase tracking-wide text-muted-foreground",
+                "px-4 py-3 text-left text-sm font-semibold tracking-wide text-muted-foreground",
                 column.align === "right" && "text-right",
                 column.align === "center" && "text-center",
               )}
@@ -111,7 +111,7 @@ export function TableHeader({
         })}
 
         {showActionsColumn && (
-          <th className="px-4 py-3 text-center text-xs font-semibold uppercase tracking-wide text-muted-foreground">
+          <th className="px-4 py-3 text-center text-sm font-semibold tracking-wide text-muted-foreground">
             {actionsLabel}
           </th>
         )}

@@ -55,8 +55,9 @@ const colorMap = {
 
 function getInitials(name?: string) {
   if (!name) return "";
-  const parts = name.trim().split(/\s+/).slice(0, 2);
-  return parts.map((part) => part[0]?.toUpperCase()).join("");
+  const parts = name.trim().split(/\s+/).filter(Boolean);
+  if (parts.length === 1) return parts[0].slice(0, 2).toUpperCase();
+  return `${parts[0][0]}${parts.at(-1)?.[0]}`.toUpperCase();
 }
 
 export function Avatar({
@@ -77,7 +78,7 @@ export function Avatar({
   return (
     <span
       className={cn(
-        "relative inline-flex items-center justify-center font-semibold",
+        "relative inline-flex shrink-0 items-center justify-center overflow-hidden border border-black/5 font-semibold tracking-wide",
         sizeMap[size],
         radiusMap[shape],
         colorMap[color][variant],

@@ -25,28 +25,28 @@ export function ListStudents({ onSelectStudent }: ListStudentsProps) {
         >
           <dl className="grid grid-cols-2 divide-x divide-border rounded-xl border border-border bg-card">
             <div className="px-5 py-4">
-              <dt className="text-sm text-muted-foreground">
+              <dt className="text-base font-medium leading-6 text-muted-foreground">
                 Estudantes cadastrados
               </dt>
-              <dd className="mt-1 text-3xl font-semibold tracking-tight">
+              <dd className="mt-1 text-4xl font-bold tabular-nums tracking-tight">
                 {studentsMock.length}
               </dd>
             </div>
             <div className="px-5 py-4">
-              <dt className="text-sm text-muted-foreground">
+              <dt className="text-base font-medium leading-6 text-muted-foreground">
                 Matrículas ativas
               </dt>
-              <dd className="mt-1 text-3xl font-semibold tracking-tight text-success">
+              <dd className="mt-1 text-4xl font-bold tabular-nums tracking-tight text-success">
                 {activeStudents}
               </dd>
             </div>
           </dl>
           <div className="flex items-center justify-between gap-3 border-b border-border px-5 py-4 sm:px-6">
             <div>
-              <h2 className="font-semibold text-card-foreground">
+              <h2 className="text-lg font-semibold tracking-tight text-card-foreground">
                 Lista de estudantes
               </h2>
-              <p className="mt-0.5 text-sm text-muted-foreground">
+              <p className="mt-1 text-sm leading-5 text-muted-foreground">
                 {studentsMock.length} registros no diretório
               </p>
             </div>

@@ -24,13 +24,12 @@ export const ManagerStudents = () => {
   return (
     <main className="bg-background px-4 py-8 text-foreground sm:px-6 lg:px-8">
       <div className="space-y-6">
-        <PageHeader />
-
-        <div className="flex justify-end">
+        <div className="flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between">
+          <PageHeader />
           <Button
             type="button"
             leftIcon={<Plus size={18} aria-hidden="true" />}
-            className="w-full sm:w-auto"
+            className="w-full shrink-0 sm:w-auto"
             onClick={focusRegisterForm}
           >
             Cadastrar estudante
@@ -60,12 +59,15 @@ export const ManagerStudents = () => {
         {selectedStudent && (
           <div className="space-y-7 p-6">
             <section className="flex items-center gap-4 rounded-xl bg-primary-soft p-4">
-              <Avatar name={selectedStudent.nome} size="lg" color="primary" />
-              <div className="min-w-0">
-                <Badge className={statusClass(selectedStudent.status)}>
+              <Avatar name={selectedStudent.nome} size="xl" color="primary" elevated />
+              <div className="min-w-0 flex-1">
+                <h2 className="truncate text-xl font-semibold tracking-tight text-primary-soft-foreground">
+                  {selectedStudent.nome}
+                </h2>
+                <Badge className={`mt-2 ${statusClass(selectedStudent.status)}`}>
                   {selectedStudent.status}
                 </Badge>
-                <p className="mt-2 flex items-center gap-2 break-all text-sm text-primary-soft-foreground">
+                <p className="mt-2 flex items-center gap-2 break-all text-sm leading-5 text-primary-soft-foreground/80">
                   <Mail size={16} className="shrink-0" aria-hidden="true" />
                   {selectedStudent.email}
                 </p>

@@ -17,7 +17,7 @@ export const columnsTable = [
     render: (value, row) => (
       <div className="flex items-center gap-3">
         <Avatar name={String(value ?? row.nome)} size="sm" color="primary" />
-        <span className="font-semibold text-foreground transition-colors group-hover:text-primary">
+        <span className="text-base font-semibold leading-6 text-foreground transition-colors group-hover:text-primary">
           {row.nome}
         </span>
       </div>
@@ -29,6 +29,7 @@ export const columnsTable = [
     header: "GRR (Matrícula)",
     sortable: true,
     filterable: true,
+    className: "font-medium tabular-nums tracking-wide",
   }),
   createColumn<Student>({
     id: "codigo",
@@ -36,6 +37,7 @@ export const columnsTable = [
     header: "Código",
     sortable: true,
     filterable: true,
+    className: "font-medium tracking-wide",
   }),
   createColumn<Student>({
     id: "status",

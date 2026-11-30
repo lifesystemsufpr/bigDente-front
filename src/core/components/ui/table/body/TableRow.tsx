@@ -37,7 +37,7 @@ export function TableRow<T>({
   return (
     <tr
       className={cn(
-        "border-b border-border text-sm last:border-0",
+        "border-b border-border text-base last:border-0",
         onClick && "cursor-pointer hover:bg-muted/50",
         isSelected && "bg-primary/5",
         className,

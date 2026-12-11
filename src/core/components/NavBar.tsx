@@ -1,6 +1,6 @@
 import { useLocation, useNavigate } from "react-router-dom";
 import { clientRoutes } from "../configs/client.routes";
-import { Home, Users2, ClipboardList, Share2 } from "lucide-react";
+import { Home, Users2, Share2 } from "lucide-react";
 import { startTransition, useMemo, type ComponentType } from "react";
 import { cn } from "../utils";
 

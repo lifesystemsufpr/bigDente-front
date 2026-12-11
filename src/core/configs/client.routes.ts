@@ -11,6 +11,7 @@ export const clientRoutes = {
 
   STUDENTS: {
     MANAGE: "/ManagerStudents",
+    STERILIZATION: "/UnitySterilization",
   },
 
   PROFILE: "/profile",

@@ -5,6 +5,7 @@ import {
   Badge,
   Button,
   Card,
+  Drawer,
   Modal,
   Select,
 } from "../../../core/components/ui";
@@ -21,7 +22,10 @@ type SterilizationUnit = {
   type: SterilizationUnitType;
   status: UnitStatus;
   qrValue: string;
+  units: string[];
 };
+
+const sampleUnits = ["Unidade 1", "Unidade 2", "Unidade 3"];
 
 const initialUnits: SterilizationUnit[] = [
   {
@@ -30,6 +34,23 @@ const initialUnits: SterilizationUnit[] = [
     type: "Pacote",
     status: "Pendente",
     qrValue: "bigdente:sterilization-unit:seed-EST-0012",
+    units: [...sampleUnits],
+  },
+  {
+    id: "seed-MAR-0024",
+    code: "MAR-0024",
+    type: "Marmita",
+    status: "Pendente",
+    qrValue: "bigdente:sterilization-unit:seed-MAR-0024",
+    units: [...sampleUnits],
+  },
+  {
+    id: "seed-EST-0036",
+    code: "EST-0036",
+    type: "Pacote",
+    status: "Pendente",
+    qrValue: "bigdente:sterilization-unit:seed-EST-0036",
+    units: [...sampleUnits],
   },
 ];
 
@@ -38,17 +59,19 @@ const statusClass: Record<UnitStatus, string> = {
   Finalizado: "bg-success-soft text-success-soft-foreground",
   Cancelado: "bg-destructive/10 text-destructive",
 };
-//O qrcode da pagina e temporario, vou mudar depois quando inserir o drawer 
 export const UnitySterilization = () => {
   const [units, setUnits] = useState(initialUnits);
   const [isRegistering, setIsRegistering] = useState(false);
   const [registerFocusRequest, setRegisterFocusRequest] = useState(0);
-  const [qrUnit, setQrUnit] = useState<SterilizationUnit | null>(null);
+  const [selectedUnitId, setSelectedUnitId] = useState<string | null>(null);
+  const [isQrVisible, setIsQrVisible] = useState(false);
   const [unitToUpdate, setUnitToUpdate] = useState<SterilizationUnit | null>(
     null,
   );
   const [selectedStatus, setSelectedStatus] =
     useState<UnitStatus>("Pendente");
+  const selectedUnit =
+    units.find((unit) => unit.id === selectedUnitId) ?? null;
 
   const openCreateForm = () => {
     setIsRegistering(true);
@@ -66,11 +89,11 @@ export const UnitySterilization = () => {
       type,
       status: "Pendente",
       qrValue: `bigdente:sterilization-unit:${id}`,
+      units: [...sampleUnits],
     };
 
     setUnits((currentUnits) => [unit, ...currentUnits]);
     setIsRegistering(false);
-    setQrUnit(unit);
   };
 
   const updateStatus = (unitId: string, status: UnitStatus) => {
@@ -98,6 +121,20 @@ export const UnitySterilization = () => {
     setUnits((currentUnits) =>
       currentUnits.filter((unit) => unit.id !== unitId),
     );
+    if (selectedUnitId === unitId) {
+      setSelectedUnitId(null);
+      setIsQrVisible(false);
+    }
+  };
+
+  const openUnitDetails = (unit: SterilizationUnit) => {
+    setSelectedUnitId(unit.id);
+    setIsQrVisible(false);
+  };
+
+  const closeUnitDetails = () => {
+    setSelectedUnitId(null);
+    setIsQrVisible(false);
   };
 
   return (
@@ -131,26 +168,21 @@ export const UnitySterilization = () => {
                   variant="outlined"
                   className="flex min-h-24 flex-col justify-between gap-4 rounded-2xl border-border px-5 py-4 text-foreground sm:flex-row sm:items-center sm:px-8"
                 >
-                  <div className="space-y-2">
+                  <button
+                    type="button"
+                    className="flex min-w-0 flex-1 flex-col items-start gap-2 rounded-lg text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
+                    onClick={() => openUnitDetails(unit)}
+                    aria-label={`Ver detalhes de ${unit.type} ${unit.code}`}
+                  >
                     <h2 className="font-medium">
                       {unit.type} {unit.code}
                     </h2>
                     <Badge className={statusClass[unit.status]}>
                       {unit.status}
                     </Badge>
-                  </div>
+                  </button>
 
                   <div className="flex flex-wrap gap-2 sm:justify-end">
-                    <Button
-                      type="button"
-                      variant="outline"
-                      size="sm"
-                      leftIcon={<QrCode size={15} aria-hidden="true" />}
-                      onClick={() => setQrUnit(unit)}
-                      aria-label={`Exibir QR Code de ${unit.type} ${unit.code}`}
-                    >
-                      QR Code
-                    </Button>
                     <Button
                       type="button"
                       variant="outline"
@@ -250,31 +282,77 @@ export const UnitySterilization = () => {
         </form>
       </Modal>
 
-      <Modal
-        open={qrUnit !== null}
-        onClose={() => setQrUnit(null)}
-        title={qrUnit ? `QR Code · ${qrUnit.type} ${qrUnit.code}` : "QR Code"}
-        description="Este código identifica exclusivamente esta unidade."
+      <Drawer
+        open={selectedUnit !== null}
+        onClose={closeUnitDetails}
+        anchor="right"
         size="md"
+        title="Detalhes da unidade"
+        description="Informações da marmita ou pacote selecionado."
       >
-        {qrUnit && (
-          <div className="flex flex-col items-center gap-4 text-center">
-            <QRCodeSVG
-              value={qrUnit.qrValue}
-              size={240}
-              level="H"
-              includeMargin
-              title={`QR Code de ${qrUnit.type} ${qrUnit.code}`}
-            />
-            <p className="break-all text-xs text-muted-foreground">
-              {qrUnit.qrValue}
-            </p>
-            <Button type="button" onClick={() => setQrUnit(null)}>
-              Fechar
+        {selectedUnit && (
+          <div className="space-y-6">
+            <dl className="space-y-5">
+              <div>
+                <dt className="text-sm text-muted-foreground">Código</dt>
+                <dd className="mt-1 font-medium">{selectedUnit.code}</dd>
+              </div>
+              <div>
+                <dt className="text-sm text-muted-foreground">Tipo</dt>
+                <dd className="mt-1 font-medium">{selectedUnit.type}</dd>
+              </div>
+              <div>
+                <dt className="text-sm text-muted-foreground">Status</dt>
+                <dd className="mt-2">
+                  <Badge className={statusClass[selectedUnit.status]}>
+                    {selectedUnit.status}
+                  </Badge>
+                </dd>
+              </div>
+            </dl>
+
+            <section aria-label={`Unidades de ${selectedUnit.type}`}>
+              <h3 className="text-sm font-semibold">Unidades</h3>
+              <ul className="mt-3 space-y-3">
+                {selectedUnit.units.map((unitName) => (
+                  <li
+                    key={`${selectedUnit.id}-${unitName}`}
+                    className="rounded-xl border border-border px-4 py-3 text-sm"
+                  >
+                    {unitName}
+                  </li>
+                ))}
+              </ul>
+            </section>
+
+            <Button
+              type="button"
+              variant="outline"
+              fullWidth
+              leftIcon={<QrCode size={16} aria-hidden="true" />}
+              onClick={() => setIsQrVisible((visible) => !visible)}
+              aria-expanded={isQrVisible}
+            >
+              {isQrVisible ? "Ocultar QR Code" : "Abrir QR Code"}
             </Button>
+
+            {isQrVisible && (
+              <div className="flex flex-col items-center gap-4 rounded-xl border border-border p-5 text-center">
+                <QRCodeSVG
+                  value={selectedUnit.qrValue}
+                  size={220}
+                  level="H"
+                  includeMargin
+                  title={`QR Code de ${selectedUnit.type} ${selectedUnit.code}`}
+                />
+                <p className="break-all text-xs text-muted-foreground">
+                  {selectedUnit.qrValue}
+                </p>
+              </div>
+            )}
           </div>
         )}
-      </Modal>
+      </Drawer>
     </main>
   );
 };
